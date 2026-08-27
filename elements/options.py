@@ -141,7 +141,29 @@ def search_xml_files():
     if not termino:
         return
 
-    resultados = buscar_en_xml(archivos, termino)
+    print()
+    print("Value:")
+    print("1. True")
+    print("2. False")
+    print("3. Both")
+
+    opcion = input("\nSelect: ").strip()
+
+    if opcion == "1":
+        valor_bool = "true"
+
+    elif opcion == "2":
+        valor_bool = "false"
+
+    elif opcion == "3":
+        valor_bool = None
+
+    else:
+        print("\nInvalid option.")
+        input("\nPress ENTER to continue...")
+        return
+
+    resultados = buscar_en_xml(archivos, termino, valor_bool)
 
     print()
     print("=" * 60)
@@ -170,40 +192,4 @@ def search_xml_files():
     print()
     input("Press ENTER to continue...")
 
-    carpeta = Path("xml")
-    archivos = list(carpeta.rglob("*.xml"))
 
-    if not archivos:
-        print("\nNo XML files found.")
-        input("\nPress ENTER to continue...")
-        return
-
-    print()
-    termino = input("Search: ").strip()
-
-    if not termino:
-        return
-
-    resultados = buscar_en_xml(archivos, termino)
-
-    print()
-    print("=" * 60)
-    print(f"SEARCH RESULTS: {len(resultados)}")
-    print("=" * 60)
-
-    if not resultados:
-        print("\nNo results found.")
-
-    else:
-
-        for resultado in resultados:
-
-            print()
-            print(f"File:  {resultado['archivo']}")
-            print(f"Index: {resultado['objectIndex']}")
-            print(f"Name:  {resultado['nombre']}")
-            print(f"Type:  {resultado['tipo']}")
-            print(f"Path:  {resultado['path']}")
-
-    print()
-    input("Press ENTER to continue...")

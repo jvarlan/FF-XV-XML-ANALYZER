@@ -48,10 +48,8 @@ def analizar_xml(archivo):
         "tipos": tipos
     }
 
-import xml.etree.ElementTree as ET
 
-
-def buscar_en_xml(archivos, termino):
+def buscar_en_xml(archivos, termino, valor_bool=None):
 
     termino = termino.lower().strip()
 
@@ -70,23 +68,21 @@ def buscar_en_xml(archivos, termino):
 
         for elemento in raiz.iter():
 
-            # Nombre de la etiqueta
+            # Buscar en nombre de etiqueta
             if termino in elemento.tag.lower():
+
+                valor = elemento.text.strip() if elemento.text else ""
+
+                # Filtrar True / False
+                if valor_bool is not None:
+
+                    if valor.lower() != valor_bool:
+                        continue
 
                 coincidencias.append({
                     "elemento": elemento.tag,
-                    "valor": elemento.text.strip() if elemento.text else ""
+                    "valor": valor
                 })
-
-            # Atributos
-            for clave, valor in elemento.attrib.items():
-
-                if termino in clave.lower() or termino in valor.lower():
-
-                    coincidencias.append({
-                        "elemento": clave,
-                        "valor": valor
-                    })
 
         if coincidencias:
 

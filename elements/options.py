@@ -192,4 +192,49 @@ def search_xml_files():
     print()
     input("Press ENTER to continue...")
 
+def search_cmdl_files():
 
+    carpeta = Path("cmdl")
+    archivos = list(carpeta.rglob("*.cmdl"))
+
+    print()
+    print("Searching .cmdl files...")
+    print()
+
+    if not archivos:
+        print("No .cmdl files found.")
+        input("\nPress ENTER to continue...")
+        return
+
+    archivos.sort(key=lambda p: str(p).lower())
+
+    print("=" * 55)
+    print("               CMDL FILES FOUND")
+    print("=" * 55)
+
+    for archivo in archivos:
+        print(archivo.relative_to(carpeta))
+
+    print()
+    print(f"Total found: {len(archivos)}")
+
+    salida = input("\nOutput .txt filename (leave empty to skip saving): ").strip()
+
+    if salida:
+
+        if not salida.lower().endswith(".txt"):
+            salida += ".txt"
+
+        with open(salida, "w", encoding="utf-8") as f:
+            f.write(f"# CMDL files listing\n")
+            f.write(f"# Directory searched: {carpeta.resolve()}\n")
+            f.write(f"# Total found: {len(archivos)}\n")
+            f.write("#" + "-" * 60 + "\n\n")
+
+            for archivo in archivos:
+                f.write(str(archivo.relative_to(carpeta)).replace("\\", "/") + "\n")
+
+        print(f"\nListing saved to: {Path(salida).resolve()}")
+
+    print()
+    input("Press ENTER to continue...")

@@ -1,6 +1,6 @@
 from pathlib import Path
 from elements.utilities import print_color, VERDE, CIAN, limpiar_pantalla, normalizar
-from elements.options import analyze_xml_files, search_xml_files
+from elements.options import analyze_xml_files, search_xml_files, search_cmdl_files
 
 volver = f"[ENTER] Close aplication"
 volver2 = f"..............................................."
@@ -10,6 +10,7 @@ def mostrar_menu():
         print_color("\n======== FF XV DATA ANALYZER ==============",VERDE,"\n")
         print_color("1. Analyze XML files ",VERDE,"\n")
         print_color("2. Search in XML files ",VERDE,"\n")
+        print_color("3. Search .cmdl files ",VERDE,"\n")
         print_color("=============================================",VERDE,"\n\n")
         print_color(volver,CIAN,"\n\n")
 
@@ -29,10 +30,17 @@ def opcion_2():
 
     return True
 
+def opcion_3():
+    search_cmdl_files()
+    limpiar_pantalla()
+
+    return True
+
     
 menu = {
     "1": opcion_1,
-    "2": opcion_2
+    "2": opcion_2,
+    "3": opcion_3
 
 }
 

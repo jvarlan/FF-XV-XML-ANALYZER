@@ -289,6 +289,8 @@ def export_gmdl_files():
 
     destino.mkdir(parents=True, exist_ok=True)
 
+    rutas_originales = []
+
     for archivo in encontrados:
 
         ruta_destino = destino / archivo.name
@@ -301,7 +303,31 @@ def export_gmdl_files():
 
         shutil.copy2(archivo, ruta_destino)
 
+        rutas_originales.append(
+            (ruta_destino.name, str(archivo.relative_to(carpeta)).replace("\\", "/"))
+        )
+
     print(f"\nFiles copied to: {destino.resolve()}")
+
+    salida = input("\nOutput .txt filename with original paths (leave empty to skip saving): ").strip()
+
+    if salida:
+
+        if not salida.lower().endswith(".txt"):
+            salida += ".txt"
+
+        ruta_txt = destino / salida
+
+        with open(ruta_txt, "w", encoding="utf-8") as f:
+            f.write(f"# Exported files original paths\n")
+            f.write(f"# Source directory: {carpeta.resolve()}\n")
+            f.write(f"# Total exported: {len(rutas_originales)}\n")
+            f.write("#" + "-" * 60 + "\n\n")
+
+            for nombre_copiado, ruta_original in rutas_originales:
+                f.write(f"{nombre_copiado} -> {ruta_original}\n")
+
+        print(f"\nListing saved to: {ruta_txt.resolve()}")
 
     print()
     input("Press ENTER to continue...")

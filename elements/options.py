@@ -1,7 +1,7 @@
+import shutil
 from pathlib import Path
 
 from elements.analyzer import analizar_xml, buscar_en_xml
-
 
 def porcentaje(valor, total):
     if total == 0:
@@ -235,6 +235,65 @@ def search_cmdl_files():
                 f.write(str(archivo.relative_to(carpeta)).replace("\\", "/") + "\n")
 
         print(f"\nListing saved to: {Path(salida).resolve()}")
+
+    print()
+    input("Press ENTER to continue...")
+
+def export_gmdl_files():
+
+    carpeta = Path("xml")
+    archivos = list(carpeta.rglob("*.xml"))
+
+    print()
+    print("Searching for XML files containing .gmdl references...")
+    print()
+
+    if not archivos:
+        print("No XML files found.")
+        input("\nPress ENTER to continue...")
+        return
+
+    destino_nombre = input("Destination folder name (leave empty for 'gmdl_export'): ").strip()
+
+    if not destino_nombre:
+        destino_nombre = "gmdl_export"
+
+    destino = Path(destino_nombre)
+
+    encontrados = []
+
+    for archivo in archivos:
+
+        try:
+            contenido = archivo.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+
+        if ".gmdl" in contenido:
+            encontrados.append(archivo)
+
+    print("=" * 55)
+    print("            EXPORT .gmdl XML FILES")
+    print("=" * 55)
+
+    if not encontrados:
+        print("\nNo XML files with .gmdl references found.")
+        input("\nPress ENTER to continue...")
+        return
+
+    for archivo in encontrados:
+        print(archivo.relative_to(carpeta))
+
+    print()
+    print(f"Total found: {len(encontrados)}")
+
+    for archivo in encontrados:
+        ruta_relativa = archivo.relative_to(carpeta)
+        ruta_destino = destino / ruta_relativa
+        ruta_destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(archivo, ruta_destino)
+
+    print(f"\nFiles copied to: {destino.resolve()}")
 
     print()
     input("Press ENTER to continue...")

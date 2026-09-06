@@ -1,6 +1,6 @@
 from pathlib import Path
 from elements.utilities import print_color, VERDE, CIAN, limpiar_pantalla, normalizar
-from elements.options import analyze_xml_files, search_xml_files, search_cmdl_files
+from elements.options import analyze_xml_files, search_xml_files, search_cmdl_files, export_gmdl_files
 
 volver = f"[ENTER] Close aplication"
 volver2 = f"..............................................."
@@ -11,6 +11,7 @@ def mostrar_menu():
         print_color("1. Analyze XML files ",VERDE,"\n")
         print_color("2. Search in XML files ",VERDE,"\n")
         print_color("3. Search .cmdl files ",VERDE,"\n")
+        print_color("4. Export XML files with .gmdl ",VERDE,"\n")
         print_color("=============================================",VERDE,"\n\n")
         print_color(volver,CIAN,"\n\n")
 
@@ -36,11 +37,18 @@ def opcion_3():
 
     return True
 
+def opcion_4():
+    export_gmdl_files()
+    limpiar_pantalla()
+
+    return True
+
     
 menu = {
     "1": opcion_1,
     "2": opcion_2,
-    "3": opcion_3
+    "3": opcion_3,
+    "4": opcion_4
 
 }
 

@@ -287,10 +287,18 @@ def export_gmdl_files():
     print()
     print(f"Total found: {len(encontrados)}")
 
+    destino.mkdir(parents=True, exist_ok=True)
+
     for archivo in encontrados:
-        ruta_relativa = archivo.relative_to(carpeta)
-        ruta_destino = destino / ruta_relativa
-        ruta_destino.parent.mkdir(parents=True, exist_ok=True)
+
+        ruta_destino = destino / archivo.name
+
+        if ruta_destino.exists():
+            contador = 1
+            while ruta_destino.exists():
+                ruta_destino = destino / f"{archivo.stem}_{contador}{archivo.suffix}"
+                contador += 1
+
         shutil.copy2(archivo, ruta_destino)
 
     print(f"\nFiles copied to: {destino.resolve()}")
